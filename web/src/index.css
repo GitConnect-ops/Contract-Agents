@@ -1,0 +1,93 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap");
+@import "tailwindcss";
+
+/* Rinter — custom display font used for all headings and the logo text. */
+@font-face {
+  font-family: "Rinter";
+  src: url("/fonts/Rinter.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Tailwind v4 theme: monochrome brand accent + font stacks. */
+@theme {
+  --color-brand: #ffffff;
+  --font-sans: "Inter", "system-ui", "sans-serif";
+  --font-display: "Rinter", "Inter", "system-ui", "sans-serif";
+}
+
+html,
+body {
+  font-family: "Inter", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* All headings and the logo text use the Rinter display font. */
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: "Rinter", "Inter", system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: #0c0c0c;
+  color: #fff;
+}
+
+::selection {
+  background: rgba(255, 255, 255, 0.25);
+  color: #0c0c0c;
+}
+
+/* Shiny gradient sweep for the hero headline word. */
+@keyframes shiny {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+.animate-shiny {
+  animation: shiny 6s linear infinite;
+}
+
+/* Liquid-glass card treatment — translucent surface with a bright
+   gradient hairline border drawn via a masked ::before. */
+.liquid-glass {
+  background: rgba(255, 255, 255, 0.01);
+  background-blend-mode: luminosity;
+  backdrop-filter: blur(4px);
+  border: none;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+.liquid-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.4px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.45) 0%,
+    rgba(255, 255, 255, 0.15) 20%,
+    rgba(255, 255, 255, 0) 40%,
+    rgba(255, 255, 255, 0) 60%,
+    rgba(255, 255, 255, 0.15) 80%,
+    rgba(255, 255, 255, 0.45) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
